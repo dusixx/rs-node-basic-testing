@@ -1,4 +1,3 @@
-// Uncomment the code below and write your tests
 import { readFileAsynchronously, doStuffByTimeout, doStuffByInterval } from '.';
 import path from 'path';
 import fs from 'fs';
@@ -14,7 +13,7 @@ describe('doStuffByTimeout', () => {
   });
 
   test('should set timeout with provided callback and timeout', () => {
-    const tio = 999;
+    const tio = 100;
     const callback = jest.fn();
     const setTimeoutSpy = jest.spyOn(globalThis, 'setTimeout');
 
@@ -23,7 +22,7 @@ describe('doStuffByTimeout', () => {
   });
 
   test('should call callback only after timeout', () => {
-    const tio = 1000;
+    const tio = 100;
     const callback = jest.fn();
 
     doStuffByTimeout(callback, tio);
@@ -43,7 +42,7 @@ describe('doStuffByInterval', () => {
   });
 
   test('should set interval with provided callback and timeout', () => {
-    const tio = 1000;
+    const tio = 100;
     const callback = jest.fn();
     const setIntervalSpy = jest.spyOn(globalThis, 'setInterval');
 
@@ -52,8 +51,8 @@ describe('doStuffByInterval', () => {
   });
 
   test('should call callback multiple times after multiple intervals', () => {
-    const tio = 1000;
-    const times = 4;
+    const tio = 100;
+    const times = 5;
     const callback = jest.fn();
 
     doStuffByInterval(callback, tio);

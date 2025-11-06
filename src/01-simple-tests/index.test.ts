@@ -1,4 +1,3 @@
-// Uncomment the code below and write your tests
 import { simpleCalculator, Action } from './index';
 
 describe('simpleCalculator tests', () => {
@@ -7,15 +6,11 @@ describe('simpleCalculator tests', () => {
   });
 
   test('should subtract two numbers', () => {
-    expect(simpleCalculator({ a: 200, b: 150, action: Action.Subtract })).toBe(
-      50,
-    );
+    expect(simpleCalculator({ a: 20, b: 15, action: Action.Subtract })).toBe(5);
   });
 
   test('should multiply two numbers', () => {
-    expect(simpleCalculator({ a: 20, b: 15, action: Action.Multiply })).toBe(
-      300,
-    );
+    expect(simpleCalculator({ a: 2, b: 15, action: Action.Multiply })).toBe(30);
   });
 
   test('should divide two numbers', () => {
@@ -29,7 +24,7 @@ describe('simpleCalculator tests', () => {
   });
 
   test('should return null for invalid action', () => {
-    expect(simpleCalculator({ a: 200, b: 150, action: 'unknown' })).toBeNull();
+    expect(simpleCalculator({ a: 200, b: 150, action: '$#%' })).toBeNull();
   });
 
   test('should return null for invalid arguments', () => {
