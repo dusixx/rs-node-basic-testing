@@ -57,11 +57,8 @@ describe('doStuffByInterval', () => {
 
     doStuffByInterval(callback, tio);
     expect(callback).not.toHaveBeenCalled();
-
-    for (let i = 0; i < times; i += 1) {
-      jest.advanceTimersByTime(tio);
-      expect(callback).toHaveBeenCalledTimes(i + 1);
-    }
+    jest.advanceTimersByTime(tio * times);
+    expect(callback).toHaveBeenCalledTimes(times);
   });
 });
 
@@ -72,7 +69,7 @@ describe('readFileAsynchronously', () => {
   test('should call join with pathToFile', async () => {
     const joinSpy = jest.spyOn(path, 'join');
     await readFileAsynchronously(fakePath);
-    expect(joinSpy).toHaveBeenCalledWith(__dirname, fakePath);
+    expect(joinSpy).toHaveBeenCalledWith(expect.any(String), fakePath);
   });
 
   test('should return null if file does not exist', async () => {

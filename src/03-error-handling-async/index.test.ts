@@ -16,6 +16,7 @@ describe('throwError', () => {
   test('should throw error with provided message', () => {
     expect(() => throwError('something wrong')).toThrow('something wrong');
   });
+
   test('should throw error with default message if message is not provided', () => {
     expect(() => throwError()).toThrow('Oops!');
   });
